@@ -1,0 +1,14 @@
+# /etc/mysql/mariadb.conf.d/60-replication.cnf on each REPLICA
+# server_id = 2 on db-replica-1, 3 on db-replica-2 (1 is the primary).
+# log_bin + log_slave_updates stay ON so any replica can be promoted during failover.
+# A demoted ex-primary gets this same file (its own server_id) BEFORE it is started again,
+# so it comes back read_only and ProxySQL never sees two writers.
+[mysqld]
+bind-address            = 0.0.0.0
+server_id               = 2
+log_bin                 = mariadb-bin
+log_slave_updates       = ON
+binlog_format           = ROW
+relay_log               = relay-bin
+read_only               = ON
+innodb_buffer_pool_size = 256M

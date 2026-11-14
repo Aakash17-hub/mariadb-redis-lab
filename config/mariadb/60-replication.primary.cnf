@@ -1,0 +1,9 @@
+# /etc/mysql/mariadb.conf.d/60-replication.cnf on the PRIMARY
+# MariaDB 11.8 (Ubuntu 26.04). server_id must be unique per node.
+[mysqld]
+bind-address            = 0.0.0.0
+server_id               = 1
+log_bin                 = mariadb-bin
+log_slave_updates       = ON
+binlog_format           = ROW
+innodb_buffer_pool_size = 256M
