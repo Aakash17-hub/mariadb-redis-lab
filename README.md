@@ -1,5 +1,7 @@
 # MariaDB GTID Replication + ProxySQL + Redis Cache on AWS
 
+[![ci](https://github.com/Aakash17-hub/mariadb-redis-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Aakash17-hub/mariadb-redis-lab/actions/workflows/ci.yml)
+
 A hands-on database reliability lab: one MariaDB primary with two GTID replicas, ProxySQL splitting reads and writes,
 a Node.js API with Redis cache-aside in front, and real failure drills (replica outage, primary crash and manual failover,
 rejoining the old primary, backup and rebuilding a replica from backup).
@@ -62,6 +64,7 @@ config/proxysql/             ProxySQL hostgroups, monitor, users, query rules
 sql/                         users + schema (primary), replica CHANGE MASTER
 scripts/backup.sh            mariadb-backup from a replica with --slave-info, keeps last 3
 docs/                        BUILD_LOG, FAILOVER-RUNBOOK, screenshots
+.github/workflows/ci.yml     shellcheck and a Node.js syntax check on every push
 ```
 
 ## Build it
