@@ -8,3 +8,9 @@ updates:
     directory: /app
     schedule:
       interval: monthly
+    # Major versions (express 5, redis 5+) change APIs the app uses and CI only
+    # syntax-checks app.js, so they are upgraded by hand. Security updates are
+    # not affected by this rule.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
